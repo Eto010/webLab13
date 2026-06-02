@@ -1,0 +1,129 @@
+\documentclass[a4paper,14pt,oneside,openany]{memoir}
+\usepackage[left=30mm, right=15mm, top=20mm, bottom=20mm]{geometry}
+\usepackage{setspace}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{hyperref}
+
+% Языковые настройки
+\usepackage{polyglossia}
+\setdefaultlanguage[indentfirst=true]{russian}
+\setotherlanguage{english}
+
+% Шрифты с автоматическим выбором
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+
+\IfFontExistsTF{Times New Roman}
+{\setmainfont{Times New Roman}[Script=Cyrillic]}
+{\setmainfont{FreeSerif}[Script=Cyrillic]}
+
+\IfFontExistsTF{Arial}
+{\setsansfont{Arial}[Script=Cyrillic]}
+{\setsansfont{FreeSans}[Script=Cyrillic]}
+
+\IfFontExistsTF{Courier New}
+{\setmonofont{Courier New}[Script=Cyrillic]}
+{\setmonofont{FreeMono}[Script=Cyrillic]}
+
+% Настройки заголовков
+\setsecnumdepth{subsection}
+\renewcommand*{\chapterheadstart}{}
+\renewcommand*{\printchaptername}{}
+\renewcommand*{\chapnumfont}{\normalfont\bfseries}
+\renewcommand*{\afterchapternum}{\hspace{1em}}
+\renewcommand*{\printchaptertitle}{\normalfont\bfseries\centering\MakeUppercase}
+\setbeforesecskip{20pt}
+\setaftersecskip{20pt}
+\setsecheadstyle{\raggedright\normalfont\bfseries}
+\setbeforesubsecskip{20pt}
+\setaftersubsecskip{20pt}
+\setsubsecheadstyle{\raggedright\normalfont\bfseries}
+
+% Настройки подписей к рисункам
+\captionsetup[figure]{
+    font=small,
+    width=\textwidth,
+    name=Рисунок,
+    justification=centering,
+    aboveskip=10pt,
+    belowskip=5pt
+}
+\captiondelim{ --- }
+
+% Путь к изображениям
+\graphicspath{{images/}}
+
+% Параметры отступов и переносов
+\parindent=1.25cm
+\pagestyle{plain}
+\tolerance 1414
+\clubpenalty=10000
+\widowpenalty=10000
+
+% Гиперссылки
+\hypersetup{
+    colorlinks=true,
+    linktoc=all,
+    linktocpage=true,
+    linkcolor=blue,
+    citecolor=blue
+}
+
+\begin{document}
+
+% ========== ТИТУЛЬНЫЙ ЛИСТ ==========
+\thispagestyle{empty}
+\begin{center}
+    МИНИСТЕРСТВО ЦИФРОВОГО РАЗВИТИЯ, СВЯЗИ И МАССОВЫХ КОММУНИКАЦИЙ \\
+    РОССИЙСКОЙ ФЕДЕРАЦИИ \vspace{20pt} \\
+    Федеральное государственное бюджетное образовательное учреждение \\
+    высшего образования \\
+    «Сибирский государственный университет телекоммуникаций и информатики» \vspace{20pt} \\
+    Кафедра телекоммуникационных систем и вычислительных средств \\
+    (ТС и ВС)
+\end{center}
+\vfill
+\begin{center}
+    {\normalfont ОТЧЁТ ПО ПРАКТИЧЕСКОЙ РАБОТЕ №13} \vspace{10pt} \\
+    по дисциплине \\
+    {\itshape «Web-Технологии»} \vspace{20pt} \\
+    {\normalfont\uppercase{Погружение в разработку на JavaScript.}}
+\end{center}
+\vfill
+\noindent Выполнил: \\ {\itshape Студент группы ИКС-531 \hfill В.А. Кириченко} \vspace{10pt} \\
+\noindent Проверил: \\ {\itshape Преподаватель кафедры ТС и ВС \hfill А.В. Андреев}
+\vfill
+\begin{center} Новосибирск, 2026 г. \end{center}
+
+\newpage
+\OnehalfSpacing*
+
+\setcounter{page}{3}
+
+% ========== ОСНОВНОЕ СОДЕРЖАНИЕ ==========
+\chapter{HTML и CSS}
+
+\section{Ссылки}
+
+Ссылка на сайт:
+\href{https://cf664522.tw1.ru/}{Сайт}
+
+\section{Изображения}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{ex12.png}
+    \caption{Результат заданий 1 и 2}
+    \label{fig:task1_1}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth, keepaspectratio]{ex3.png}
+    \caption{Результат задания 3}
+    \label{fig:task1_2}
+\end{figure}
+
+\end{document}
